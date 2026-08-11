@@ -1,0 +1,285 @@
+<style>
+/* ================================
+   ตั้งค่าพื้นฐาน
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Tahoma", sans-serif;
+    /* แก้ไขจุดที่ผิด: ลบ url() ที่ซ้อนกันออก */
+    background-image: url('รูป/1000650.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #263238;
+}
+
+table {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    border-collapse: separate;
+    border-spacing: 15px;
+}
+
+/* ================================
+   แถบตัวอักษรวิ่ง
+================================ */
+.ticker-cell {
+    background: linear-gradient(90deg, #1b5e20, #388e3c, #66bb6a);
+    color: white;
+    border-radius: 15px;
+    padding: 12px 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.ticker-cell marquee {
+    padding: 5px;
+}
+
+/* ================================
+   เมนูด้านซ้าย
+================================ */
+.left-sidebar {
+    width: 20%;
+    vertical-align: top;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.menu-title {
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #4caf50;
+    color: #1b5e20;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+.nav-menu li {
+    margin-bottom: 12px;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 13px 15px;
+    color: #2e7d32;
+    background: #f1f8e9;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: white;
+    background: linear-gradient(90deg, #2e7d32, #66bb6a);
+    transform: translateX(6px);
+    box-shadow: 0 5px 12px rgba(46, 125, 50, 0.25);
+}
+
+/* ================================
+   เนื้อหาตรงกลาง
+================================ */
+.center-content {
+    width: 55%;
+    vertical-align: top;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-top-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gallery-top-grid figure,
+.gallery-bottom-center figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #eee;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-top-grid img,
+.gallery-bottom-center img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-top-grid figure:hover img,
+.gallery-bottom-center figure:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-bottom-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.gallery-bottom-center figure {
+    width: 65%;
+}
+
+.gallery-bottom-center img {
+    height: 250px;
+}
+
+/* ================================
+   ด้านขวา
+================================ */
+.right-sidebar {
+    width: 25%;
+    vertical-align: top;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.recommend-title {
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #4caf50;
+    color: #1b5e20;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.web-link-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding: 12px;
+    background: #f8fff8;
+    border: 1px solid #dcedc8;
+    border-radius: 14px;
+    color: #263238;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.web-link-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: white;
+    padding: 5px;
+}
+
+.web-link-text {
+    flex: 1;
+}
+
+.web-link-text strong {
+    display: block;
+    color: #2e7d32;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.web-link-text p {
+    margin: 0;
+    color: #607d8b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.web-link-card:hover {
+    transform: translateY(-5px);
+    background: white;
+    border-color: #66bb6a;
+    box-shadow: 0 8px 18px rgba(46, 125, 50, 0.2);
+}
+
+/* ================================
+   Tablet & Mobile Responsive
+================================ */
+@media (max-width: 1000px) {
+    /* ปรับแต่งเพื่อให้โครงสร้าง <table> แสดงผลแบบแนวตั้งได้อย่างถูกต้อง */
+    table, tbody, tr, td {
+        display: block;
+        width: 100% !important;
+    }
+
+    table {
+        border-spacing: 0;
+    }
+
+    .left-sidebar,
+    .center-content,
+    .right-sidebar {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    .ticker-cell {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .left-sidebar,
+    .center-content,
+    .right-sidebar {
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .gallery-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-top-grid img,
+    .gallery-bottom-center img {
+        height: 220px;
+    }
+
+    .gallery-bottom-center figure {
+        width: 100%;
+    }
+
+    .web-link-card img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .web-link-text strong {
+        font-size: 14px;
+    }
+
+    .web-link-text p {
+        font-size: 12px;
+    }
+}
+</style>
